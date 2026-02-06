@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postres:16
+    container_name: postgres_uber_lite
+    volumes:
+      - postgres_uber_lite_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    # restart: unless-stopped
+    ports:
+      - 5434:5432
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dockerfile
+    container_name: backend_uber_lite
+    # entrypoint: ["sh", "/django-entrypoint.sh"]
+    depends_on:
+      - db
+    environment:
+      - SECRET=${DJANGO_SECRET}
+      - DB_USER={DB_USER}
+      - DB_HOST={DB_HOST}
+      - DB_PASSWORD={DB_PASSWORD}
+      - DB_PORT={DB_PORT}
+      - DEBUG=0
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend_user_lite
+    depends_on:
+      - backend
