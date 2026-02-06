@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     # apps
     "users",
     "common",
+    "products",
+    "orders",
+    # 'payments',
 ]
 
 MIDDLEWARE = [
