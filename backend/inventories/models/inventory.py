@@ -9,6 +9,8 @@ class Inventory(TimeStampedModel):
     quantity = models.PositiveIntegerField()
 
     class Meta:
+        verbose_name_plural = "Inventories"
+
         constraints = [
             models.CheckConstraint(
                 check=models.Q(quantity__gte=0),
