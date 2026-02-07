@@ -1,24 +1,24 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
-import { api } from '../lib/api';
-import { removeToken } from '../lib/auth';
+import { useQuery } from "@tanstack/react-query"
+import { Link, useNavigate } from "react-router-dom"
+import { api } from "../lib/api"
+import { removeToken } from "../lib/auth"
 
 export function Orders() {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   const { data: orders, isLoading } = useQuery({
-    queryKey: ['orders'],
+    queryKey: ["orders"],
     queryFn: async () => {
-      const { data } = await api.get('/orders');
-      return data;
+      const { data } = await api.get("/orders")
+      return data
     },
     refetchInterval: 4000,
-  });
+  })
 
   const handleLogout = () => {
-    removeToken();
-    navigate('/login');
-  };
+    removeToken()
+    navigate("/auth/login")
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -62,11 +62,11 @@ export function Orders() {
                   </div>
                   <span
                     className={`px-2 py-1 text-xs rounded ${
-                      order.payment_status === 'completed'
-                        ? 'bg-green-100 text-green-800'
-                        : order.payment_status === 'failed'
-                        ? 'bg-red-100 text-red-800'
-                        : 'bg-yellow-100 text-yellow-800'
+                      order.payment_status === "completed"
+                        ? "bg-green-100 text-green-800"
+                        : order.payment_status === "failed"
+                          ? "bg-red-100 text-red-800"
+                          : "bg-yellow-100 text-yellow-800"
                     }`}
                   >
                     {order.payment_status}
@@ -78,5 +78,5 @@ export function Orders() {
         )}
       </div>
     </div>
-  );
+  )
 }

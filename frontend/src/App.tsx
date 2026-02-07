@@ -1,17 +1,17 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Login } from './pages/Login';
-import { Register } from './pages/Register';
-import { Orders } from './pages/Orders';
-import { CreateOrder } from './pages/CreateOrder';
-import { OrderDetail } from './pages/OrderDetail';
-import { ProtectedRoute } from './components/ProtectedRoute';
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
+import { ProtectedRoute } from "./components/ProtectedRoute"
+import { Login } from "./pages/auth/Login"
+import { CreateOrder } from "./pages/CreateOrder"
+import { OrderDetail } from "./pages/OrderDetail"
+import { Orders } from "./pages/Orders"
+import { Register } from "./pages/Register"
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/auth/login" element={<Login />} />
+        <Route path="/auth/register" element={<Register />} />
         <Route
           path="/orders"
           element={
@@ -39,7 +39,7 @@ function App() {
         <Route path="/" element={<Navigate to="/orders" replace />} />
       </Routes>
     </BrowserRouter>
-  );
+  )
 }
 
-export default App;
+export default App

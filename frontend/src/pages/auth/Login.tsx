@@ -1,29 +1,30 @@
-import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useMutation } from '@tanstack/react-query';
-import { api } from '../lib/api';
-import { setToken } from '../lib/auth';
+import { useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
+import { useLogin } from "../../hooks/auth/useLogin"
 
 export function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const navigate = useNavigate();
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const navigate = useNavigate()
 
-  const loginMutation = useMutation({
-    mutationFn: async (credentials: { email: string; password: string }) => {
-      const { data } = await api.post('/auth/login', credentials);
-      return data;
-    },
-    onSuccess: (data) => {
-      setToken(data.access_token);
-      navigate('/orders');
-    },
-  });
+  const { mutate: login, isError, error, isPending } = useLogin()
+
+  // const loginMutation = useMutation({
+  //   mutationFn: async (credentials: { email: string; password: string }) => {
+  //     const { data } = await api.post("/auth/login", credentials)
+  //     return data
+  //   },
+  //   onSuccess: (data) => {
+  //     setToken(data.access_token)
+  //     navigate("/orders")
+  //   },
+  // })
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    loginMutation.mutate({ email, password });
-  };
+    e.preventDefault()
+    login({ email, password })
+    navigate("/orders")
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -50,26 +51,26 @@ export function Login() {
               required
             />
           </div>
-          {loginMutation.error && (
+          {error && (
             <p className="text-red-600 text-sm">
-              {(loginMutation.error as any).response?.data?.error || 'Login failed'}
+              {(error as any).response?.data?.error || "Login failed"}
             </p>
           )}
           <button
             type="submit"
-            disabled={loginMutation.isPending}
+            disabled={isPending}
             className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
           >
-            {loginMutation.isPending ? 'Logging in...' : 'Login'}
+            {isPending ? "Logging in..." : "Login"}
           </button>
         </form>
         <p className="mt-4 text-sm text-center">
-          Don't have an account?{' '}
+          Don't have an account?{" "}
           <Link to="/register" className="text-blue-600 hover:underline">
             Register
           </Link>
         </p>
       </div>
     </div>
-  );
+  )
 }
