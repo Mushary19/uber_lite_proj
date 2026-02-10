@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useLogin } from "../../hooks/auth/useLogin"
 
@@ -7,7 +7,7 @@ export function Login() {
   const [password, setPassword] = useState("")
   const navigate = useNavigate()
 
-  const { mutate: login, isError, error, isPending } = useLogin()
+  const { mutate: login, error, isPending, isSuccess } = useLogin()
 
   // const loginMutation = useMutation({
   //   mutationFn: async (credentials: { email: string; password: string }) => {
@@ -23,8 +23,11 @@ export function Login() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     login({ email, password })
-    navigate("/orders")
   }
+
+  useEffect(() => {
+    if (isSuccess) navigate("/orders")
+  }, [isSuccess])
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">

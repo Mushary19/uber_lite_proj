@@ -1,8 +1,6 @@
-import { useMutation } from "@tanstack/react-query"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { api } from "../../lib/api"
-import { setToken } from "../../lib/auth"
+import { useRegister } from "../../hooks/auth/useLogin"
 
 export function Register() {
   const [email, setEmail] = useState("")
@@ -10,23 +8,24 @@ export function Register() {
   const [confirmPassword, setConfirmPassword] = useState("")
   const navigate = useNavigate()
 
-  const registerMutation = useMutation({
-    mutationFn: async (credentials: { email: string; password: string }) => {
-      const { data } = await api.post("/auth/register", credentials)
-      return data
-    },
-    onSuccess: (data) => {
-      if (data.access_token) {
-        setToken(data.access_token)
-        navigate("/orders")
-      }
-    },
-  })
+  const {
+    mutate: registerUser,
+    isPending,
+    isError,
+    error,
+    isSuccess,
+  } = useRegister()
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    registerMutation.mutate({ email, password })
+    registerUser({ email, password, confirm_password: password })
   }
+
+  useEffect(() => {
+    if (isSuccess) {
+      navigate("/auth/login/")
+    }
+  })
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -65,18 +64,17 @@ export function Register() {
               required
             />
           </div>
-          {registerMutation.error && (
+          {error && (
             <p className="text-red-600 text-sm">
-              {(registerMutation.error as any).response?.data?.error ||
-                "Registration failed"}
+              {(error as any).response?.data?.error || "Registration failed"}
             </p>
           )}
           <button
             type="submit"
-            disabled={registerMutation.isPending}
+            disabled={isPending}
             className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
           >
-            {registerMutation.isPending ? "Registering..." : "Register"}
+            {isPending ? "Registering..." : "Register"}
           </button>
         </form>
         <p className="mt-4 text-sm text-center">

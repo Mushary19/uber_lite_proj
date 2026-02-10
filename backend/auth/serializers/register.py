@@ -1,13 +1,13 @@
 from rest_framework import serializers
 from django.db import transaction
-from backend.users.models import User
+from users.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
 
-class RegisterSerializer(serializers.Serializer):
+class RegisterSerializer(serializers.ModelSerializer):
     confirm_password = serializers.CharField(write_only=True)
 
     class Meta:
@@ -24,6 +24,7 @@ class RegisterSerializer(serializers.Serializer):
         return email
 
     def validate(self, data):
+        print(data)
         password1 = data["password"]
         password2 = data["confirm_password"]
 

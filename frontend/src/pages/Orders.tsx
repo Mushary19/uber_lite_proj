@@ -1,19 +1,11 @@
-import { useQuery } from "@tanstack/react-query"
 import { Link, useNavigate } from "react-router-dom"
-import { api } from "../lib/api"
+import { useLoadOrder } from "../hooks/order/useOrder"
 import { removeToken } from "../lib/auth"
 
 export function Orders() {
   const navigate = useNavigate()
 
-  const { data: orders, isLoading } = useQuery({
-    queryKey: ["orders"],
-    queryFn: async () => {
-      const { data } = await api.get("/orders")
-      return data
-    },
-    refetchInterval: 4000,
-  })
+  const { data: orders, isLoading } = useLoadOrder()
 
   const handleLogout = () => {
     removeToken()
@@ -55,7 +47,7 @@ export function Orders() {
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="font-medium">{order.products.name}</p>
+                    {/* <p className="font-medium">{order.products.name}</p> */}
                     <p className="text-sm text-gray-600">
                       Quantity: {order.quantity} | Total: ${order.total_amount}
                     </p>

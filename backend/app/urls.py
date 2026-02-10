@@ -26,6 +26,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("api/v1/auth/", include("auth.urls"), name="auth"),
     path("api/v1/users/", include("users.urls"), name="users"),
     path("api/v1//products/", include("products.urls"), name="products"),
     path("api/v1/inventories/", include("inventories.urls"), name="inventories"),
