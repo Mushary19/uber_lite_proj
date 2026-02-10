@@ -22,8 +22,24 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       console.log(error)
-      localStorage.removeItem("access_token")
-      window.location.href = "/auth/login"
+
+      const requestUrl = error.config?.url || ""
+
+      const authEndpoints = [
+        "/token",
+        "/register",
+        "/login",
+        "/auth/login",
+        "/auth/register",
+      ]
+      const isAuthEndpoint = authEndpoints.some((endpoint) =>
+        requestUrl.includes(endpoint),
+      )
+
+      if (!isAuthEndpoint) {
+        localStorage.removeItem("access_token")
+        window.location.href = "/auth/login"
+      }
     }
     return Promise.reject(error)
   },
@@ -33,19 +49,19 @@ export const fetchGet = async <T>(
   url: string,
   params?: Record<string, any>,
 ): Promise<T> => {
-  const response: AxiosResponse<T> = await axios.get(url, { params })
+  const response: AxiosResponse<T> = await api.get(url, { params })
   return response.data
 }
 
 export const fetchPost = async <T, B>(url: string, body: B): Promise<T> => {
-  const response: AxiosResponse<T> = await axios.post(url, body)
+  const response: AxiosResponse<T> = await api.post(url, body)
   return response.data
 }
 export const fetchPatch = async <T, B>(url: string, body: B): Promise<T> => {
-  const response: AxiosResponse<T> = await axios.patch(url, body)
+  const response: AxiosResponse<T> = await api.patch(url, body)
   return response.data
 }
 export const fetchDelete = async <T>(url: string): Promise<T> => {
-  const response: AxiosResponse<T> = await axios.delete(url)
+  const response: AxiosResponse<T> = await api.delete(url)
   return response.data
 }

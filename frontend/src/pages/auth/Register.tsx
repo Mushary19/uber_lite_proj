@@ -1,12 +1,13 @@
 import { useMutation } from "@tanstack/react-query"
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { api } from "../lib/api"
-import { setToken } from "../lib/auth"
+import { api } from "../../lib/api"
+import { setToken } from "../../lib/auth"
 
 export function Register() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
   const navigate = useNavigate()
 
   const registerMutation = useMutation({
@@ -48,6 +49,18 @@ export function Register() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-3 py-2 border rounded"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">
+              Confirm Password
+            </label>
+            <input
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
               className="w-full px-3 py-2 border rounded"
               required
             />

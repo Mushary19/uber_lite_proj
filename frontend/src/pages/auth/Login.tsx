@@ -66,7 +66,7 @@ export function Login() {
         </form>
         <p className="mt-4 text-sm text-center">
           Don't have an account?{" "}
-          <Link to="/register" className="text-blue-600 hover:underline">
+          <Link to="/auth/register" className="text-blue-600 hover:underline">
             Register
           </Link>
         </p>
