@@ -1,6 +1,7 @@
-import { useMutation, useQuery } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { useLoadProducts } from "../hooks/product/useProduct"
 import { api } from "../lib/api"
 
 export function CreateOrder() {
@@ -8,10 +9,7 @@ export function CreateOrder() {
   const [quantity, setQuantity] = useState(1)
   const navigate = useNavigate()
 
-  const { data: products } = useQuery({
-    queryKey: ["products"],
-    queryFn: async () => {},
-  })
+  const { data: products } = useLoadProducts()
 
   const createOrderMutation = useMutation({
     mutationFn: async (orderData: { product_id: string; quantity: number }) => {
@@ -32,7 +30,7 @@ export function CreateOrder() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
+    <div className="min-h-screen bg-gray-50 p-8 mt-20">
       <div className="max-w-md mx-auto bg-white p-8 rounded shadow">
         <h1 className="text-2xl font-bold mb-6">Create Order</h1>
         <form onSubmit={handleSubmit} className="space-y-4">
