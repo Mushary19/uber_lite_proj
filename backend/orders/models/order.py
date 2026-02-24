@@ -4,8 +4,11 @@ from common.models.base import TimeStampedModel
 
 class Order(TimeStampedModel):
     class Status(models.TextChoices):
+
         PENDING = "PENDING"
         PROCESSING = "PROCESSING"
+        RESERVED = "RESERVED"
+        PAID = "PAID"
         COMPLETED = "COMPLETED"
         FAILED = "FAILED"
 

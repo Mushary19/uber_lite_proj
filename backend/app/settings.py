@@ -159,3 +159,22 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Mapped Custom User
 AUTH_USER_MODEL = "users.User"
+
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",  # prints err in the console
+        },
+        "file": {
+            "class": "logging.FileHandler",
+            "filename": "logs/app.log",  # writes err to a file
+        },
+    },
+    "root": {
+        "handlers": ["console", "file"],
+        "level": "WARNING",
+    },
+}

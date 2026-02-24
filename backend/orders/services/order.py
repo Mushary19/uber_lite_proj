@@ -1,0 +1,49 @@
+from backend.orders.exceptions import EmptyOrderError, InvalidOrderItemError
+from backend.products.models.product import Product
+from orders.models.order import Order
+from orders.models.order_item import OrderItem
+from django.db import transaction
+
+
+class OrderService:
+
+    @staticmethod
+    def create_order(user, order_items_data):
+        if not order_items_data:
+            raise EmptyOrderError()
+
+        product_ids = [item["product_id"] for item in order_items_data]
+        products = Product.objects.filter(id__in=product_ids).in_bulk()
+
+        for item in order_items_data:
+            if item["product_id"] not in products:
+                raise InvalidOrderItemError(
+                    f"Product {item['product_id']} does not exist."
+                )
+
+        with transaction.atomic():
+
+            order = Order.objects.create(user=user, total_amount=0)
+            items = []
+            for item in order_items_data:
+                product = products[item["product_id"]]
+                items.append(
+                    OrderItem(
+                        order=order,
+                        product=product,
+                        unit_price=product.unit_price,
+                        quantity=item.quantity,
+                    )
+                )
+
+            OrderItem.objects.bulk_create(items)
+
+            total = OrderService.calculate_order_total(items)
+
+            order.total_amount = total
+            order.save(update_fields=["total_amount"])
+            return order
+
+    @staticmethod
+    def calculate_order_total(items):
+        return sum(item["unit_price"] * item["quantity"] for item in items)
