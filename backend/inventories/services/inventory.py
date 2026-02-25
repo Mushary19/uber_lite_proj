@@ -1,5 +1,5 @@
-from backend.inventories.exception import EmptyInventoryError, InsufficientStockError
-from backend.inventories.models.inventory import Inventory
+from inventories.exception import InsufficientStockError
+from inventories.models.inventory import Inventory
 
 
 class InventoryService:

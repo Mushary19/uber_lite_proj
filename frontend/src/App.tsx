@@ -3,8 +3,10 @@ import { ProtectedRoute } from "./components/ProtectedRoute"
 import { Login } from "./pages/auth/Login"
 import { Register } from "./pages/auth/Register"
 import { CreateOrder } from "./pages/CreateOrder"
+import { Inventory } from "./pages/Inventory"
 import { OrderDetail } from "./pages/OrderDetail"
 import { Orders } from "./pages/Orders"
+import { Products } from "./pages/Products"
 
 function App() {
   return (
@@ -33,6 +35,22 @@ function App() {
           element={
             <ProtectedRoute>
               <OrderDetail />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/products"
+          element={
+            <ProtectedRoute>
+              <Products />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/inventory"
+          element={
+            <ProtectedRoute>
+              <Inventory />
             </ProtectedRoute>
           }
         />

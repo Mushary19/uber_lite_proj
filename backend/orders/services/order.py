@@ -1,4 +1,4 @@
-from backend.inventories.services.inventory import InventoryService
+from inventories.services.inventory import InventoryService
 from orders.exceptions import EmptyOrderError, InvalidOrderItemError
 from products.models.product import Product
 from orders.models.order import Order
