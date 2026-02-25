@@ -1,3 +1,4 @@
+from inventories.exception import InventoryException
 from orders.exceptions import OrderException
 from orders.services.order import OrderService
 from orders.models.order import Order
@@ -22,7 +23,7 @@ class OrderViewSet(AuthenticatedViewSet):
 
         try:
             OrderService.create_order(user=request.user, order_items_data=order_items)
-        except OrderException as e:
+        except (OrderException, InventoryException) as e:
             return Response({"error": str(e)}, 400)
         except Exception as e:
             logger.exception(e)

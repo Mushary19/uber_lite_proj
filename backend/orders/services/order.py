@@ -1,5 +1,6 @@
-from backend.orders.exceptions import EmptyOrderError, InvalidOrderItemError
-from backend.products.models.product import Product
+from backend.inventories.services.inventory import InventoryService
+from orders.exceptions import EmptyOrderError, InvalidOrderItemError
+from products.models.product import Product
 from orders.models.order import Order
 from orders.models.order_item import OrderItem
 from django.db import transaction
@@ -13,15 +14,16 @@ class OrderService:
             raise EmptyOrderError()
 
         product_ids = [item["product_id"] for item in order_items_data]
-        products = Product.objects.filter(id__in=product_ids).in_bulk()
-
-        for item in order_items_data:
-            if item["product_id"] not in products:
-                raise InvalidOrderItemError(
-                    f"Product {item['product_id']} does not exist."
-                )
 
         with transaction.atomic():
+
+            products = Product.objects.filter(id__in=product_ids).in_bulk()
+
+            for item in order_items_data:
+                if item["product_id"] not in products:
+                    raise InvalidOrderItemError(
+                        f"Product {item['product_id']} does not exist."
+                    )
 
             order = Order.objects.create(user=user, total_amount=0)
             items = []
@@ -32,14 +34,14 @@ class OrderService:
                         order=order,
                         product=product,
                         unit_price=product.unit_price,
-                        quantity=item.quantity,
+                        quantity=item["quantity"],
                     )
                 )
 
             OrderItem.objects.bulk_create(items)
+            InventoryService.deduct_from_inventory(order_items_data, product_ids)
 
             total = OrderService.calculate_order_total(items)
-
             order.total_amount = total
             order.save(update_fields=["total_amount"])
             return order
