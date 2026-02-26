@@ -1,5 +1,6 @@
-from django.db import transaction
+from django.db import IntegrityError, transaction
 
+from payments.exception import PaymentAlreadyExistError
 from payments.models.payment import Payment
 
 import logging
@@ -11,11 +12,14 @@ class PaymentService:
 
     @staticmethod
     def create_payment(order):
-        return Payment.objects.create(
-            order=order,
-            amount=order.total_amount,
-            status=Payment.Status.PENDING,
-        )
+        try:
+            return Payment.objects.create(
+                order=order,
+                amount=order.total_amount,
+                status=Payment.Status.PENDING,
+            )
+        except IntegrityError:
+            raise PaymentAlreadyExistError()
 
     @staticmethod
     def process_payment(payment_id):

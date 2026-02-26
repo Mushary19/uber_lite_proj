@@ -1,3 +1,4 @@
+from backend.payments.services.payment import PaymentService
 from inventories.services.inventory import InventoryService
 from orders.exceptions import EmptyOrderError, InvalidOrderItemError
 from products.models.product import Product
@@ -44,6 +45,7 @@ class OrderService:
             total = OrderService.calculate_order_total(items)
             order.total_amount = total
             order.save(update_fields=["total_amount"])
+            payment = PaymentService.create_payment(order)
             return order
 
     @staticmethod
