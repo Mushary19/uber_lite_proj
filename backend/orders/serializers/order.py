@@ -10,3 +10,12 @@ class OrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = "__all__"
+
+
+class OrderCreationSerializer(serializers.Serializer):
+    items = OrderItemSerializer(many=True)
+
+    def validate_items(self, value):
+        if not value:
+            raise serializers.ValidationError("Order cannot be empty")
+        return value

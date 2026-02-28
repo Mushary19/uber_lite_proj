@@ -23,21 +23,36 @@ class PaymentService:
 
     @staticmethod
     def process_payment(payment_id):
+        with transaction.atomic():
+            try:
+                payment = Payment.objects.select_for_update().get(id=payment_id)
+            except Payment.DoesNotExist:
+                logger.error(f"Payment {payment_id} not found.")
+                return
+
+            if payment.status != Payment.Status.PENDING:
+                logger.info(f"Payment {payment_id} already processed, skipping.")
+                return
+
+            if payment.attempts >= 3:
+                logger.error(f"Payment {payment_id} exceeded max attempts.")
+                payment.status = Payment.Status.FAILED
+                payment.save(update_fields=["status"])
+                return
+
+            payment.attempts += 1
+            payment.save(update_fields=["status"])
 
         try:
-            payment = Payment.objects.select_for_update().get(id=payment_id)
-        except Payment.DoesNotExist:
-            logger.error(f"Payment {payment_id} not found.")
-
-        payment.attempts += 1
-
-        try:
-            payment.status = Payment.Status.SUCCESS
-            payment.provider_reference = "simulated_ref"
-
+            # stripe
+            provider_reference = "simulated_ref"
+            Payment.objects.filter(id=payment_id).update(
+                status=Payment.Status.SUCCESS,
+                provider_reference=provider_reference,
+            )
         except Exception as e:
             logger.exception(e)
             payment.status = Payment.Status.FAILED
-
-        finally:
-            payment.save(update_fields=["attempts", "status", "provider_reference"])
+            raise
+        # finally:
+        #     payment.save(update_fields=["attempts", "status", "provider_reference"])

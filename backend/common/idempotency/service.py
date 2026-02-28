@@ -1,25 +1,27 @@
-from backend.common.exception import IdempotencyConflictError
-from backend.common.idempotency.models import IdempotencyKey
+from common.exception import IdempotencyConflictError
+from common.idempotency.models import IdempotencyKey
+from django.db import transaction
 
 
 class IdempotencyService:
     @staticmethod
+    @transaction.atomic
     def get_or_create(key, user, request_hash):
 
-        record, created = IdempotencyKey.objects.get_or_create(
+        record, created = IdempotencyKey.objects.select_for_update().get_or_create(
             key=key, user=user, defaults={"request_hash": request_hash}
         )
 
         if not created:
             if record.request_hash != request_hash:
                 raise IdempotencyConflictError(
-                    '"Key already used with different request data.'
+                    "Key already used with different request data."
                 )
 
             if record.is_completed:
                 return record.response_data, False
 
-            return None, False
+            return None, True
 
         return None, True
 

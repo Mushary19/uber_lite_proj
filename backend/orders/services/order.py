@@ -1,4 +1,4 @@
-from backend.payments.services.payment import PaymentService
+from payments.services.payment import PaymentService
 from inventories.services.inventory import InventoryService
 from orders.exceptions import EmptyOrderError, InvalidOrderItemError
 from products.models.product import Product
@@ -34,12 +34,13 @@ class OrderService:
                     OrderItem(
                         order=order,
                         product=product,
-                        unit_price=product.unit_price,
+                        unit_price=product.price,
                         quantity=item["quantity"],
                     )
                 )
 
             OrderItem.objects.bulk_create(items)
+            print(order_items_data)
             InventoryService.deduct_from_inventory(order_items_data, product_ids)
 
             total = OrderService.calculate_order_total(items)
@@ -50,4 +51,4 @@ class OrderService:
 
     @staticmethod
     def calculate_order_total(items):
-        return sum(item["unit_price"] * item["quantity"] for item in items)
+        return sum(item.unit_price * item.quantity for item in items)

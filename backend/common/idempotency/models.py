@@ -11,3 +11,6 @@ class IdempotencyKey(TimeStampedModel):
 
     class Meta:
         unique_together = ("key", "user")
+
+    def __str__(self):
+        return f"{self.user.email} - {self.is_completed}"
