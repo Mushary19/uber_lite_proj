@@ -41,7 +41,7 @@ class PaymentService:
                 return
 
             payment.attempts += 1
-            payment.save(update_fields=["status"])
+            payment.save(update_fields=["attempts"])
 
         try:
             # stripe
@@ -52,7 +52,9 @@ class PaymentService:
             )
         except Exception as e:
             logger.exception(e)
-            payment.status = Payment.Status.FAILED
+            Payment.objects.filter(id=payment_id).update(
+                status=Payment.Status.FAILED,
+            )
             raise
         # finally:
         #     payment.save(update_fields=["attempts", "status", "provider_reference"])

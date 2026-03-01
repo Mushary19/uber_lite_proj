@@ -1,3 +1,4 @@
+from backend.payments.tasks import process_payment_task
 from common.exception import IdempotencyConflictError, IdempotencyException
 from common.idempotency.service import IdempotencyService
 from payments.exception import PaymentException
@@ -50,12 +51,12 @@ class OrderViewSet(AuthenticatedViewSet):
             return Response(cached_response, 200)
 
         order_items = serializer.validated_data["items"]
-        print(order_items)
 
         try:
-            order = OrderService.create_order(
+            order, payment = OrderService.create_order(
                 user=request.user, order_items_data=order_items
             )
+            process_payment_task.delay(payment.id)
             response_data = {
                 "message": "Order created successfully.",
                 "order_id": order.id,

@@ -47,7 +47,7 @@ class OrderService:
             order.total_amount = total
             order.save(update_fields=["total_amount"])
             payment = PaymentService.create_payment(order)
-            return order
+            return order, payment
 
     @staticmethod
     def calculate_order_total(items):
