@@ -1,13 +1,13 @@
 services:
   db:
-    image: postres:16
+    image: postgres:16
     container_name: postgres_uber_lite
     volumes:
       - postgres_uber_lite_data:/var/lib/postgresql/data
     environment:
-      - POSTGRES_DB=postgres
-      - POSTGRES_USER=user
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     # restart: unless-stopped
     ports:
       - 5434:5432
@@ -15,24 +15,50 @@ services:
   backend:
     build:
       context: ./backend
-      dockerfile: dockerfile
+      # dockerfile: Dockerfile
     container_name: backend_uber_lite
     # entrypoint: ["sh", "/django-entrypoint.sh"]
+    command: python manage.py runserver
     depends_on:
       - db
     environment:
       - SECRET=${DJANGO_SECRET}
-      - DB_USER={DB_USER}
-      - DB_HOST={DB_HOST}
-      - DB_PASSWORD={DB_PASSWORD}
-      - DB_PORT={DB_PORT}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_HOST=${DB_HOST}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_PORT=${DB_PORT}
       - DEBUG=0
     restart: unless-stopped
 
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: frontend_user_lite
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     # dockerfile: Dockerfile
+  #   container_name: frontend_uber_lite
+  #   depends_on:
+  #     - backend
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6378:6379"
+
+  celery:
+    build: ./backend
+    command: celery -A app worker --loglevel=info
     depends_on:
-      - backend
+      - redis
+      - db
+    environment:
+      - SECRET=${DJANGO_SECRET}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_HOST=${DB_HOST}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_PORT=${DB_PORT}
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+
+volumes:
+  postgres_uber_lite_data: null

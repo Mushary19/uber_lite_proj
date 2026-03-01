@@ -11,8 +11,8 @@ RUN python manage.py collectstatic --no-input
 
 EXPOSE 8000
 
-COPY ./django-entrypoint.sh /
-COPY ./celery-entrypoint.sh /
-COPY ./celery-beat-entrypoint.sh /
+# COPY ./django-entrypoint.sh /
+# COPY ./celery-entrypoint.sh /
+# COPY ./celery-beat-entrypoint.sh /
 
 # CMD [ "python", 'manage.py', 'runserver' ]
