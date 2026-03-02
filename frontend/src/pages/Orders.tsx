@@ -1,11 +1,19 @@
-import { Link, useNavigate } from "react-router-dom"
+import { Plus } from "lucide-react"
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { Layout } from "../components/Layout"
+import { OrderModal } from "../components/OrderModal"
 import { useLoadOrder } from "../hooks/order/useOrder"
 
 export function Orders() {
   const navigate = useNavigate()
 
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const { data: orders, isLoading } = useLoadOrder()
+
+  const handleOrderCreated = () => {
+    // queryClient.invalidateQueries({ queryKey: ['orders'] });
+  }
 
   return (
     <Layout>
@@ -15,13 +23,20 @@ export function Orders() {
             <h2 className="text-3xl font-bold text-gray-900">Orders</h2>
             <p className="text-gray-600 mt-2">Track all customer orders</p>
           </div>
-          <Link
-            to="/orders/create"
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium"
           >
+            <Plus size={20} />
             Create Order
-          </Link>
+          </button>
         </div>
+
+        <OrderModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          onSuccess={handleOrderCreated}
+        />
 
         {isLoading ? (
           <p className="text-gray-600">Loading orders...</p>
@@ -56,7 +71,7 @@ export function Orders() {
                     className="hover:bg-gray-50 cursor-pointer"
                   >
                     <td className="px-6 py-4 text-sm text-gray-900">
-                      {order?.products?.name}
+                      {order.products.name}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-900">
                       {order.quantity}

@@ -1,4 +1,4 @@
-import axios, { AxiosResponse } from "axios"
+import axios, { AxiosRequestConfig, AxiosResponse } from "axios"
 
 const API_BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api`
 
@@ -53,8 +53,12 @@ export const fetchGet = async <T>(
   return response.data
 }
 
-export const fetchPost = async <T, B>(url: string, body: B): Promise<T> => {
-  const response: AxiosResponse<T> = await api.post(url, body)
+export const fetchPost = async <T, B>(
+  url: string,
+  body: B,
+  config?: AxiosRequestConfig,
+): Promise<T> => {
+  const response: AxiosResponse<T> = await api.post(url, body, config)
   return response.data
 }
 export const fetchPatch = async <T, B>(url: string, body: B): Promise<T> => {

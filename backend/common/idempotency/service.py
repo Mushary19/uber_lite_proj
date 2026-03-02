@@ -31,3 +31,7 @@ class IdempotencyService:
             response_data=response_data,
             is_completed=True,
         )
+
+    @staticmethod
+    def delete(idempotency, user):
+        IdempotencyKey.objects.filter(key=idempotency, user=user).delete()

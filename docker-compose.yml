@@ -17,10 +17,12 @@ services:
       context: ./backend
       # dockerfile: Dockerfile
     container_name: backend_uber_lite
-    # entrypoint: ["sh", "/django-entrypoint.sh"]
-    command: python manage.py runserver
+    entrypoint: ["sh", "./django-entrypoint.sh"]
+    ports:
+      - "8000:8000"
     depends_on:
       - db
+      - redis
     environment:
       - SECRET=${DJANGO_SECRET}
       - DB_NAME=${DB_NAME}
@@ -29,6 +31,9 @@ services:
       - DB_PASSWORD=${DB_PASSWORD}
       - DB_PORT=${DB_PORT}
       - DEBUG=0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+
     restart: unless-stopped
 
   # frontend:

@@ -2,7 +2,6 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import { ProtectedRoute } from "./components/ProtectedRoute"
 import { Login } from "./pages/auth/Login"
 import { Register } from "./pages/auth/Register"
-import { CreateOrder } from "./pages/CreateOrder"
 import { Inventory } from "./pages/Inventory"
 import { OrderDetail } from "./pages/OrderDetail"
 import { Orders } from "./pages/Orders"
@@ -22,14 +21,14 @@ function App() {
             </ProtectedRoute>
           }
         />
-        <Route
+        {/* <Route
           path="/orders/create"
           element={
             <ProtectedRoute>
               <CreateOrder />
             </ProtectedRoute>
           }
-        />
+        /> */}
         <Route
           path="/orders/:id"
           element={

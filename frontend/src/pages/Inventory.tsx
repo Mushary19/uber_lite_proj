@@ -1,12 +1,8 @@
-import { useQuery } from "@tanstack/react-query"
 import { Layout } from "../components/Layout"
+import { useLoadInventories } from "../hooks/inventory/useInventory"
 
 export function Inventory() {
-  const { data: inventory, isLoading } = useQuery({
-    queryKey: ["inventory"],
-    queryFn: async () => {},
-    refetchInterval: 5000,
-  })
+  const { data: inventory, isLoading } = useLoadInventories()
 
   return (
     <Layout>
@@ -34,11 +30,11 @@ export function Inventory() {
                   </th>
                 </tr>
               </thead>
-              {/* <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200">
                 {inventory?.map((item: any) => (
                   <tr key={item.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 text-sm text-gray-900">
-                      {item.products?.name}
+                      {item.product?.name}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-900">
                       <span
@@ -58,7 +54,7 @@ export function Inventory() {
                     </td>
                   </tr>
                 ))}
-              </tbody> */}
+              </tbody>
             </table>
           </div>
         )}

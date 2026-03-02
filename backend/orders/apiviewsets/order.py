@@ -1,4 +1,4 @@
-from backend.payments.tasks import process_payment_task
+from payments.tasks import process_payment_task
 from common.exception import IdempotencyConflictError, IdempotencyException
 from common.idempotency.service import IdempotencyService
 from payments.exception import PaymentException
@@ -68,8 +68,10 @@ class OrderViewSet(AuthenticatedViewSet):
             InventoryException,
             PaymentException,
         ) as e:
+            IdempotencyService.delete(idempotency_key, request.user)
             return Response({"error": str(e)}, 400)
         except Exception as e:
+            IdempotencyService.delete(idempotency_key, request.user)
             logger.exception(e)
             return Response({"error": f"An unexpected error occurred."}, 500)
 

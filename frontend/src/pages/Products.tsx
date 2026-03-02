@@ -1,12 +1,8 @@
-import { useQuery } from "@tanstack/react-query"
 import { Layout } from "../components/Layout"
+import { useLoadProducts } from "../hooks/product/useProduct"
 
 export function Products() {
-  const { data: products, isLoading } = useQuery({
-    queryKey: ["products"],
-    queryFn: async () => {},
-  })
-
+  const { data: products, isLoading } = useLoadProducts()
   return (
     <Layout>
       <div className="p-8">
@@ -36,14 +32,14 @@ export function Products() {
                   </th>
                 </tr>
               </thead>
-              {/* <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200">
                 {products?.map((product: any) => (
                   <tr key={product.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 text-sm text-gray-900">
-                      {product.name}
+                      {product?.name}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-900">
-                      ${product.price}
+                      ${product?.price}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-600">
                       {product.description || "-"}
@@ -61,7 +57,7 @@ export function Products() {
                     </td>
                   </tr>
                 ))}
-              </tbody> */}
+              </tbody>
             </table>
           </div>
         )}
