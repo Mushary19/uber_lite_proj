@@ -7,8 +7,9 @@ import { IUser } from "./user"
 // }
 
 export interface IOrder {
+  id?: number
   user: IUser
-  order_item: IOrderItem[]
+  items: IOrderItem[]
   status: string
   total_amount: number
 }

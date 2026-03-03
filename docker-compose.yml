@@ -17,7 +17,9 @@ services:
       context: ./backend
       # dockerfile: Dockerfile
     container_name: backend_uber_lite
-    entrypoint: ["sh", "./django-entrypoint.sh"]
+    volumes:
+      - ./backend:/app
+    entrypoint: ["sh", "/app/django-entrypoint.sh"]
     ports:
       - "8000:8000"
     depends_on:

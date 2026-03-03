@@ -4,16 +4,14 @@ import { useNavigate } from "react-router-dom"
 import { Layout } from "../components/Layout"
 import { OrderModal } from "../components/OrderModal"
 import { useLoadOrder } from "../hooks/order/useOrder"
+import { IOrder } from "../types/order"
 
 export function Orders() {
   const navigate = useNavigate()
-
   const [isModalOpen, setIsModalOpen] = useState(false)
   const { data: orders, isLoading } = useLoadOrder()
 
-  const handleOrderCreated = () => {
-    // queryClient.invalidateQueries({ queryKey: ['orders'] });
-  }
+  const handleOrderCreated = () => {}
 
   return (
     <Layout>
@@ -23,6 +21,7 @@ export function Orders() {
             <h2 className="text-3xl font-bold text-gray-900">Orders</h2>
             <p className="text-gray-600 mt-2">Track all customer orders</p>
           </div>
+
           <button
             onClick={() => setIsModalOpen(true)}
             className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium"
@@ -48,7 +47,7 @@ export function Orders() {
               <thead className="bg-gray-100 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
-                    Product
+                    Products
                   </th>
                   <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
                     Quantity
@@ -61,39 +60,54 @@ export function Orders() {
                   </th>
                 </tr>
               </thead>
+
               <tbody className="divide-y divide-gray-200">
-                {orders?.map((order: any) => (
-                  <tr
-                    key={order.id}
-                    onClick={() =>
-                      (window.location.href = `/orders/${order.id}`)
-                    }
-                    className="hover:bg-gray-50 cursor-pointer"
-                  >
-                    <td className="px-6 py-4 text-sm text-gray-900">
-                      {order.products.name}
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-900">
-                      {order.quantity}
-                    </td>
-                    <td className="px-6 py-4 text-sm">
-                      <span
-                        className={`inline-block px-2 py-1 rounded text-xs font-medium ${
-                          order.payment_status === "completed"
-                            ? "bg-green-100 text-green-800"
-                            : order.payment_status === "failed"
-                              ? "bg-red-100 text-red-800"
-                              : "bg-yellow-100 text-yellow-800"
-                        }`}
-                      >
-                        {order.payment_status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-900">
-                      ${order.total_amount}
-                    </td>
-                  </tr>
-                ))}
+                {orders?.map((order: IOrder) => {
+                  const productNames =
+                    order.items
+                      ?.map((item: any) => item.product?.name)
+                      .join(", ") || "-"
+
+                  const totalQuantity =
+                    order.items?.reduce(
+                      (sum: number, item: any) => sum + item.quantity,
+                      0,
+                    ) || 0
+
+                  return (
+                    <tr
+                      key={order.id}
+                      onClick={() => navigate(`/orders/${order.id}`)}
+                      className="hover:bg-gray-50 cursor-pointer"
+                    >
+                      <td className="px-6 py-4 text-sm text-gray-900">
+                        {productNames}
+                      </td>
+
+                      <td className="px-6 py-4 text-sm text-gray-900">
+                        {totalQuantity}
+                      </td>
+
+                      <td className="px-6 py-4 text-sm">
+                        <span
+                          className={`inline-block px-2 py-1 rounded text-xs font-medium ${
+                            order.status === "COMPLETED"
+                              ? "bg-green-100 text-green-800"
+                              : order.status === "FAILED"
+                                ? "bg-red-100 text-red-800"
+                                : "bg-yellow-100 text-yellow-800"
+                          }`}
+                        >
+                          {order.status}
+                        </span>
+                      </td>
+
+                      <td className="px-6 py-4 text-sm text-gray-900">
+                        ${order.total_amount}
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>

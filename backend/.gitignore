@@ -100,3 +100,22 @@ media/
 *.pid
 
 logs
+
+# static files
+backend/static/
+staticfiles
+
+# python
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+
+# env
+.env
+
+# logs
+backend/logs/
+
+# migrations (optional - some teams commit these, some don't)
+# backend/**/migrations/

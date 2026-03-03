@@ -1,6 +1,9 @@
 from rest_framework import serializers
 
-from orders.serializers.order_item import OrderItemSerializer
+from orders.serializers.order_item import (
+    OrderItemCreationSerializer,
+    OrderItemSerializer,
+)
 from orders.models.order import Order
 
 
@@ -13,7 +16,7 @@ class OrderSerializer(serializers.ModelSerializer):
 
 
 class OrderCreationSerializer(serializers.Serializer):
-    items = OrderItemSerializer(many=True)
+    items = OrderItemCreationSerializer(many=True)
 
     def validate_items(self, value):
         if not value:
