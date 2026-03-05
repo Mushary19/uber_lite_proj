@@ -33,7 +33,7 @@ export function Products() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {products?.map((product: any) => (
+                {products?.results?.map((product: any) => (
                   <tr key={product.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 text-sm text-gray-900">
                       {product?.name}
@@ -48,8 +48,8 @@ export function Products() {
                       <span
                         className={`inline-block px-2 py-1 rounded text-xs font-medium ${
                           product.is_active
-                            ? "bg-green-100 text-green-800"
-                            : "bg-gray-100 text-gray-800"
+                            ? "bg-green-700 text-white"
+                            : "bg-gray-700 text-white"
                         }`}
                       >
                         {product.is_active ? "Active" : "Inactive"}

@@ -1,7 +1,10 @@
 import { IRegisterUser } from "../types/auth"
-import { IInventory } from "../types/invetory"
-import { IOrder, IOrderCancelPayload, IOrderPayload } from "../types/order"
-import { IProduct } from "../types/product"
+import { IPaginatedInventory } from "../types/invetory"
+import {
+  IOrderCancelPayload,
+  IOrderPayload,
+  IPaginatedOrders,
+} from "../types/order"
 import { fetchGet, fetchPost } from "./api"
 
 // Auth
@@ -15,7 +18,7 @@ export const registerNewUser = (url: string, data: IRegisterUser) => {
 
 // Orders
 export const loadOrders = (url: string) => {
-  return fetchGet<IOrder[]>(url)
+  return fetchGet<IPaginatedOrders>(url)
 }
 
 export const createOrder = (
@@ -36,10 +39,10 @@ export const cancelOrder = (url: string, body: IOrderCancelPayload) => {
 
 // Products
 export const loadProducts = (url: string) => {
-  return fetchGet<IProduct[]>(url)
+  return fetchGet<IPaginatedInventory>(url)
 }
 
 // Inventories
 export const loadInventories = (url: string) => {
-  return fetchGet<IInventory[]>(url)
+  return fetchGet<IPaginatedInventory>(url)
 }

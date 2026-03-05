@@ -59,7 +59,7 @@ export function OrderModal({ isOpen, onClose, onSuccess }: OrderModalProps) {
               required
             >
               <option value="">Select a product</option>
-              {products?.map((product: any) => (
+              {products?.results?.map((product: any) => (
                 <option key={product.id} value={product.id}>
                   {product.name} - ${product.price}
                 </option>

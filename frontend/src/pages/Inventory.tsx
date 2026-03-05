@@ -31,7 +31,7 @@ export function Inventory() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {inventory?.map((item: any) => (
+                {inventory?.results?.map((item: any) => (
                   <tr key={item.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 text-sm text-gray-900">
                       {item.product?.name}
@@ -40,10 +40,10 @@ export function Inventory() {
                       <span
                         className={`inline-block px-3 py-1 rounded font-medium ${
                           item.quantity > 50
-                            ? "bg-green-100 text-green-800"
+                            ? "bg-green-700 text-white"
                             : item.quantity > 20
-                              ? "bg-yellow-100 text-yellow-800"
-                              : "bg-red-100 text-red-800"
+                              ? "bg-yellow-600 text-white"
+                              : "bg-red-600 text-white"
                         }`}
                       >
                         {item.quantity}

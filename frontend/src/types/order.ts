@@ -26,3 +26,9 @@ export interface IOrderPayload {
 export interface IOrderCancelPayload {
   product_id: number
 }
+
+export interface IPaginatedOrders {
+  prev: string
+  next: string
+  results: IOrder[]
+}

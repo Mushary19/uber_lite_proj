@@ -4,3 +4,9 @@ export interface IProduct {
   price: number
   is_active: boolean
 }
+
+export interface IPaginatedProducts {
+  next: string
+  prev: string
+  results: IProduct[]
+}

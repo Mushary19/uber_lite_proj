@@ -39,7 +39,7 @@ export function Orders() {
 
         {isLoading ? (
           <p className="text-gray-600">Loading orders...</p>
-        ) : orders?.length === 0 ? (
+        ) : orders?.results?.length === 0 ? (
           <p className="text-gray-600">No orders yet.</p>
         ) : (
           <div className="overflow-x-auto bg-white rounded-lg shadow">
@@ -62,7 +62,7 @@ export function Orders() {
               </thead>
 
               <tbody className="divide-y divide-gray-200">
-                {orders?.map((order: IOrder) => {
+                {orders?.results?.map((order: IOrder) => {
                   const productNames =
                     order.items
                       ?.map((item: any) => item.product?.name)
@@ -91,11 +91,12 @@ export function Orders() {
                       <td className="px-6 py-4 text-sm">
                         <span
                           className={`inline-block px-2 py-1 rounded text-xs font-medium ${
-                            order.status === "COMPLETED"
-                              ? "bg-green-100 text-green-800"
+                            order.status === "COMPLETED" ||
+                            order.status === "PAID"
+                              ? "bg-green-700 text-white"
                               : order.status === "FAILED"
-                                ? "bg-red-100 text-red-800"
-                                : "bg-yellow-100 text-yellow-800"
+                                ? "bg-red-600 text-white"
+                                : "bg-yellow-600 text-white"
                           }`}
                         >
                           {order.status}
