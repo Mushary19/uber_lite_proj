@@ -1,6 +1,6 @@
 from common.exception import IdempotencyConflictError
 from common.idempotency.models import IdempotencyKey
-from django.db import transaction
+from django.db import transaction, IntegrityError
 
 
 class IdempotencyService:
@@ -8,9 +8,13 @@ class IdempotencyService:
     @transaction.atomic
     def get_or_create(key, user, request_hash):
 
-        record, created = IdempotencyKey.objects.select_for_update().get_or_create(
-            key=key, user=user, defaults={"request_hash": request_hash}
-        )
+        try:
+            record, created = IdempotencyKey.objects.select_for_update().get_or_create(
+                key=key, user=user, defaults={"request_hash": request_hash}
+            )
+        except IntegrityError:
+            record = IdempotencyKey.objects.select_for_update().get(key=key, user=user)
+            created = False
 
         if not created:
             if record.request_hash != request_hash:
@@ -21,7 +25,9 @@ class IdempotencyService:
             if record.is_completed:
                 return record.response_data, False
 
-            return None, True
+            raise IdempotencyConflictError(
+                "Request with this key is already being processed."
+            )
 
         return None, True
 

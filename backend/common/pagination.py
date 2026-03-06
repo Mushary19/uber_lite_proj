@@ -3,5 +3,5 @@ from rest_framework.pagination import CursorPagination
 
 class CustomCursorPagination(CursorPagination):
 
-    page_size = 10
+    page_size = 100
     ordering = "-created_at"

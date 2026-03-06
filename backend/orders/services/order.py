@@ -40,7 +40,6 @@ class OrderService:
                 )
 
             OrderItem.objects.bulk_create(items)
-            print(order_items_data)
             InventoryService.deduct_from_inventory(order_items_data, product_ids)
 
             total = OrderService.calculate_order_total(items)
