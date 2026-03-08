@@ -51,10 +51,12 @@ class OrderViewSet(AuthenticatedViewSet):
             return Response(cached_response, 200)
 
         order_items = serializer.validated_data["items"]
-
+        payment_method_id = serializer.validated_data.get("payment_method_id")
         try:
             order, payment = OrderService.create_order(
-                user=request.user, order_items_data=order_items
+                user=request.user,
+                order_items_data=order_items,
+                payment_method_id=payment_method_id,
             )
             process_payment_task.delay(payment.id)
             response_data = {

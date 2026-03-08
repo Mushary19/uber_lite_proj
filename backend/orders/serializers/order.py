@@ -9,6 +9,7 @@ from orders.models.order import Order
 
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True)
+    payment_method_id = serializers.CharField(required=False, allow_null=True)
 
     class Meta:
         model = Order
