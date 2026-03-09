@@ -9,5 +9,6 @@
 Django, Celery, Redis, PostgreSQL, Docker
 
 ## Run locally
-docker compose up
+frontend - yarn dev
+backend & DB - docker compose up
 
