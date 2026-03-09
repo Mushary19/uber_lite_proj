@@ -17,3 +17,6 @@ class Inventory(TimeStampedModel):
                 name="inventory_quantity_non_negative",
             )
         ]
+
+    def __str__(self):
+        return f"{self.product.name} {self.quantity}"

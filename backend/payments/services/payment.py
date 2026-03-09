@@ -56,7 +56,6 @@ class PaymentService:
 
         try:
             # stripe
-            # provider_reference = "simulated_ref"
             stripe_customer_id = StripeService.get_or_create_stripe_customer(user)
 
             intent = StripeService.create_payment_intent(
@@ -68,7 +67,7 @@ class PaymentService:
             )
 
             Payment.objects.filter(id=payment_id).update(
-                status=Payment.Status.SUCCESS,
+                # status=Payment.Status.SUCCESS,
                 provider_reference=intent.id,
             )
         except Exception as e:
@@ -79,3 +78,25 @@ class PaymentService:
             raise
         # finally:
         #     payment.save(update_fields=["attempts", "status", "provider_reference"])
+
+    @staticmethod
+    def handle_payment_success(payment_intent):
+        provider_reference = payment_intent.id
+
+        Payment.objects.filter(provider_reference=provider_reference).update(
+            status=Payment.Status.SUCCESS
+        )
+
+    @staticmethod
+    def handle_payment_failure(payment_intent):
+        provider_reference = payment_intent.id
+        error_message = (
+            payment_intent.last_payment_error.message
+            if payment_intent.last_payment_error
+            else "Payment failed"
+        )
+
+        Payment.objects.filter(provider_reference=provider_reference).update(
+            status=Payment.Status.FAILED,
+            failure_message=error_message,
+        )

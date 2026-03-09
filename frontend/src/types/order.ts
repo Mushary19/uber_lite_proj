@@ -21,6 +21,7 @@ export interface IOrderItem {
 
 export interface IOrderPayload {
   items: IOrderItem[]
+  payment_method_id?: string
 }
 
 export interface IOrderCancelPayload {
