@@ -17,6 +17,7 @@ class OrderSerializer(serializers.ModelSerializer):
 
 class OrderCreationSerializer(serializers.Serializer):
     items = OrderItemCreationSerializer(many=True)
+    payment_method_id = serializers.CharField(required=False, allow_null=True)
 
     def validate_items(self, value):
         if not value:

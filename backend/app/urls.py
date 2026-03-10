@@ -22,6 +22,8 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
+from payments.apiviewsets.webhook import StripeWebhookView
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
@@ -31,5 +33,6 @@ urlpatterns = [
     path("api/v1/products/", include("products.urls"), name="products"),
     path("api/v1/inventories/", include("inventories.urls"), name="inventories"),
     path("api/v1/orders/", include("orders.urls"), name="orders"),
+    path("webhooks/stripe/", StripeWebhookView.as_view(), name="stripe-webhook"),
     # path("api/payments/", include("payments.urls"), name="payments"),
 ]

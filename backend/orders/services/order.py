@@ -1,3 +1,4 @@
+from payments.exception import PaymentException
 from payments.services.payment import PaymentService
 from inventories.services.inventory import InventoryService
 from orders.exceptions import EmptyOrderError, InvalidOrderItemError
@@ -10,9 +11,15 @@ from django.db import transaction
 class OrderService:
 
     @staticmethod
-    def create_order(user, order_items_data):
+    def create_order(user, order_items_data, payment_method_id):
         if not order_items_data:
             raise EmptyOrderError()
+
+        if payment_method_id:
+            user.default_payment_method = payment_method_id
+            user.save(update_fields=["default_payment_method"])
+        elif not user.default_payment_method:
+            raise PaymentException("No payment method provided")
 
         product_ids = [item["product_id"] for item in order_items_data]
 
